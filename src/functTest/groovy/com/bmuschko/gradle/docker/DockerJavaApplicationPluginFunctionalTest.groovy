@@ -26,6 +26,14 @@ class DockerJavaApplicationPluginFunctionalTest extends AbstractGroovyDslFunctio
         assertGeneratedDockerfile()
         assertBuildContextLibs()
         assertBuildContextClasses()
+        result.output.contains("Successfully built")
+        result.output.contains("Successfully tagged")
+        result.output.contains("Created image with ID")
+        result.output.contains("Created container with ID")
+        result.output.contains("Starting container with ID")
+        result.output.contains("Stopping container with ID")
+        result.output.contains("Removing container with ID")
+        result.output.contains("Removing image with ID")
         result.output.contains("Configuration cache entry stored.")
 
         when:
